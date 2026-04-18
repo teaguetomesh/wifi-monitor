@@ -1,0 +1,21 @@
+{
+  "name": "airspace-wifi-monitor",
+  "version": "0.1.0",
+  "description": "Desktop Wi-Fi monitor and congestion scanner built with Electron and nmcli.",
+  "main": "main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js && node --check src/wifi/wifi-service.js && node --check src/renderer/app.js"
+  },
+  "keywords": [
+    "wifi",
+    "electron",
+    "networking",
+    "nmcli"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^30.0.0"
+  }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Airspace Wi-Fi Monitor</title>
+    <link rel="stylesheet" href="src/renderer/styles.css">
+    <script defer src="src/renderer/app.js"></script>
+  </head>
+  <body>
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+    <div class="app-shell">
+      <header class="panel hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Airspace</p>
+          <h1>Monitor your Wi-Fi and spot the quieter channels around you.</h1>
+          <p id="heroSummary" class="hero-summary">
+            Scanning nearby networks and measuring band congestion...
+          </p>
+          <div id="noteChips" class="note-chips"></div>
+        </div>
+
+        <div class="hero-actions">
+          <button id="refreshButton" class="refresh-button" type="button">
+            Refresh scan
+          </button>
+
+          <div class="meta-grid">
+            <div class="meta-row">
+              <span class="meta-label">Adapter</span>
+              <span id="adapterBadge" class="meta-value">Detecting...</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Last scan</span>
+              <span id="lastUpdated" class="meta-value">Pending</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Scan health</span>
+              <span id="scanHealth" class="meta-value">Waiting for data</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel panel-link">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Current link</p>
+              <h2>Connection snapshot</h2>
+            </div>
+          </div>
+          <div id="currentConnection" class="stats-grid"></div>
+        </section>
+
+        <section class="panel panel-band">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Band pressure</p>
+              <h2>Visible congestion</h2>
+            </div>
+          </div>
+          <div id="bandSummary" class="band-grid"></div>
+        </section>
+
+        <section class="panel panel-wide">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Channel guidance</p>
+              <h2>Best lanes to target</h2>
+            </div>
+          </div>
+          <div id="channelRecommendations" class="recommendation-grid"></div>
+        </section>
+
+        <section class="panel panel-wide">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Nearby access points</p>
+              <h2>Live scan results</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="network-table">
+              <thead>
+                <tr>
+                  <th>SSID / BSSID</th>
+                  <th>Band</th>
+                  <th>Channel</th>
+                  <th>Signal</th>
+                  <th>Rate</th>
+                  <th>Security</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="networkTableBody">
+                <tr>
+                  <td colspan="7" class="empty-row">Waiting for the first scan...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+    </div>
+  </body>
+</html>
